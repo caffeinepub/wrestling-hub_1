@@ -1,0 +1,142 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark wrestling theme */
+    --background: 0.12 0.005 270;
+    --foreground: 0.97 0.005 100;
+
+    --card: 0.15 0.006 270;
+    --card-foreground: 0.97 0.005 100;
+
+    --popover: 0.15 0.006 270;
+    --popover-foreground: 0.97 0.005 100;
+
+    /* WWE Red */
+    --primary: 0.55 0.22 25;
+    --primary-foreground: 0.97 0.005 100;
+
+    /* AEW Gold */
+    --secondary: 0.78 0.16 85;
+    --secondary-foreground: 0.1 0.005 270;
+
+    --muted: 0.2 0.006 270;
+    --muted-foreground: 0.6 0.01 270;
+
+    --accent: 0.78 0.16 85;
+    --accent-foreground: 0.1 0.005 270;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.97 0.005 100;
+
+    --border: 0.25 0.01 270;
+    --input: 0.2 0.008 270;
+    --ring: 0.55 0.22 25;
+
+    --radius: 0.25rem;
+
+    /* WWE specific */
+    --wwe-red: 0.55 0.22 25;
+    --wwe-red-bright: 0.62 0.24 27;
+    --wwe-red-dim: 0.35 0.15 25;
+
+    /* AEW specific */
+    --aew-gold: 0.78 0.16 85;
+    --aew-gold-bright: 0.85 0.17 87;
+    --aew-gold-dim: 0.55 0.12 80;
+
+    /* Charts */
+    --chart-1: 0.55 0.22 25;
+    --chart-2: 0.78 0.16 85;
+    --chart-3: 0.65 0.15 200;
+    --chart-4: 0.7 0.18 150;
+    --chart-5: 0.6 0.2 320;
+
+    /* Sidebar */
+    --sidebar: 0.13 0.006 270;
+    --sidebar-foreground: 0.97 0.005 100;
+    --sidebar-primary: 0.55 0.22 25;
+    --sidebar-primary-foreground: 0.97 0.005 100;
+    --sidebar-accent: 0.78 0.16 85;
+    --sidebar-accent-foreground: 0.1 0.005 270;
+    --sidebar-border: 0.25 0.01 270;
+    --sidebar-ring: 0.55 0.22 25;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-wwe-red {
+    color: oklch(var(--wwe-red));
+  }
+  .bg-wwe-red {
+    background-color: oklch(var(--wwe-red));
+  }
+  .border-wwe-red {
+    border-color: oklch(var(--wwe-red));
+  }
+  .text-aew-gold {
+    color: oklch(var(--aew-gold));
+  }
+  .bg-aew-gold {
+    background-color: oklch(var(--aew-gold));
+  }
+  .border-aew-gold {
+    border-color: oklch(var(--aew-gold));
+  }
+  .glow-red {
+    box-shadow: 0 0 20px oklch(var(--wwe-red) / 0.4), 0 0 40px
+      oklch(var(--wwe-red) / 0.2);
+  }
+  .glow-gold {
+    box-shadow: 0 0 20px oklch(var(--aew-gold) / 0.4), 0 0 40px
+      oklch(var(--aew-gold) / 0.2);
+  }
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .section-divider-red {
+    border-top: 2px solid oklch(var(--wwe-red));
+  }
+  .section-divider-gold {
+    border-top: 2px solid oklch(var(--aew-gold));
+  }
+}
